@@ -1,12 +1,14 @@
 # Homebrew tap for Retto
 
-For macOS 14+ on Apple Silicon or Intel. The command below becomes available once the first stable [Retto release](https://github.com/n1snt/retto/releases) has synced to `Casks/retto.rb`.
+Install [Retto](https://github.com/n1snt/retto) on Apple Silicon or Intel (macOS 14+). Review the [cask](Casks/retto.rb) before trusting it. Skip the trust step on older Homebrew versions without `brew trust`.
 
 ```sh
+brew tap n1snt/tap
+brew trust --cask n1snt/tap/retto
 brew install --cask n1snt/tap/retto
 ```
 
-Review the cask before trusting it if Homebrew asks. Don't install over a manually managed copy. The app is ad-hoc signed, not notarized. See the [installation notes](https://github.com/n1snt/retto#get-started) for Accessibility and source builds.
+Don't install over a manually managed copy. The app is ad-hoc signed, not notarized. See the [installation notes](https://github.com/n1snt/retto#get-started) for Accessibility and source builds.
 
 ```sh
 brew update
