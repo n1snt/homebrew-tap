@@ -1,0 +1,15 @@
+cask "retto" do
+  version "$version"
+  arch arm: "arm64", intel: "x86_64"
+  sha256 arm: "$arm64", intel: "$x86_64"
+
+  url "https://github.com/n1snt/retto/releases/download/v#{version}/Retto-#{version}-macOS-#{arch}.zip"
+  name "Retto"
+  desc "Keyboard-driven window tiling with configurable gaps and animations"
+  homepage "https://github.com/n1snt/retto"
+
+  depends_on macos: :sonoma
+
+  app "Retto.app"
+  binary "#{appdir}/Retto.app/Contents/MacOS/retto"
+end

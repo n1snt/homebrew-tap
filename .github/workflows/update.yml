@@ -1,0 +1,36 @@
+name: Update Retto
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: sync-retto
+  cancel-in-progress: false
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify stable release and refresh cask
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/update.py
+      - name: Publish only cask changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ ! -f Casks/retto.rb ]; then exit 0; fi
+          ruby -c Casks/retto.rb
+          git add -- Casks/retto.rb
+          if git diff --cached --quiet; then exit 0; fi
+          git diff --cached --check
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          version=$(awk -F'"' '/^  version "/ {print $2}' Casks/retto.rb)
+          git commit -m "chore(cask): update retto to $version"
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:main
